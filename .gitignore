@@ -53,3 +53,7 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Built by `bench build` from frontend/
+payroll_workbook/public/frontend/
+payroll_workbook/www/payroll-workbook.html

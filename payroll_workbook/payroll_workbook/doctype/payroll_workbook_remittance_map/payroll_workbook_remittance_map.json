@@ -1,0 +1,57 @@
+{
+ "creation": "2026-12-06 09:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "salary_component",
+  "payee",
+  "due_day",
+  "employer_contribution"
+ ],
+ "fields": [
+  {
+   "fieldname": "salary_component",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Salary Component",
+   "options": "Salary Component",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payee",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Payee",
+   "reqd": 1
+  },
+  {
+   "default": "9",
+   "fieldname": "due_day",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Due day of following month"
+  },
+  {
+   "fieldname": "employer_contribution",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employer contribution label"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-06 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Payroll Workbook",
+ "name": "Payroll Workbook Remittance Map",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

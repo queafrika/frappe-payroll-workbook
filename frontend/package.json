@@ -1,0 +1,25 @@
+{
+	"name": "payroll-workbook-ui",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build"
+	},
+	"dependencies": {
+		"ag-grid-community": "36.3.0",
+		"ag-grid-vue3": "36.3.0",
+		"frappe-ui": "1.3.0",
+		"socket.io-client": "^4.8",
+		"vue": "^3.5",
+		"vue-router": "^4.5"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "^6.1.1",
+		"autoprefixer": "^10.7.1",
+		"postcss": "^8.5.34",
+		"tailwindcss": "^3.4",
+		"vite": "^6"
+	}
+}

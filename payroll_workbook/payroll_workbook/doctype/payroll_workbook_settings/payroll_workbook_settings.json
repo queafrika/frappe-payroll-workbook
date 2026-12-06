@@ -1,0 +1,271 @@
+{
+ "autoname": "field:company",
+ "creation": "2026-12-06 09:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "general_section",
+  "open_after_create",
+  "background_threshold",
+  "column_break_gen",
+  "show_statistical",
+  "modules_section",
+  "enable_employer_cost",
+  "enable_change_log",
+  "enable_notes",
+  "column_break_mod",
+  "enable_variance",
+  "variance_threshold",
+  "enable_remittance",
+  "enable_bank_file",
+  "exceptions_section",
+  "max_deduction_share",
+  "required_fields",
+  "emails_section",
+  "draft_email_template",
+  "final_email_template",
+  "print_format",
+  "column_break_email",
+  "password_policy",
+  "password_fallback",
+  "password_rule_text",
+  "review_window_hours",
+  "reply_to",
+  "tables_section",
+  "load_kenya_defaults",
+  "employer_contributions",
+  "remittance_map"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General"
+  },
+  {
+   "default": "1",
+   "fieldname": "open_after_create",
+   "fieldtype": "Check",
+   "label": "Open the workbook after a Payroll Entry is created"
+  },
+  {
+   "default": "200",
+   "fieldname": "background_threshold",
+   "fieldtype": "Int",
+   "label": "Build in the background above N employees"
+  },
+  {
+   "fieldname": "column_break_gen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_statistical",
+   "fieldtype": "Check",
+   "label": "Show statistical components"
+  },
+  {
+   "fieldname": "modules_section",
+   "fieldtype": "Section Break",
+   "label": "Modules"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_employer_cost",
+   "fieldtype": "Check",
+   "label": "Employer cost columns"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_change_log",
+   "fieldtype": "Check",
+   "label": "Change history"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_notes",
+   "fieldtype": "Check",
+   "label": "Cell notes"
+  },
+  {
+   "fieldname": "column_break_mod",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_variance",
+   "fieldtype": "Check",
+   "label": "Variance against last month"
+  },
+  {
+   "default": "20",
+   "depends_on": "enable_variance",
+   "fieldname": "variance_threshold",
+   "fieldtype": "Percent",
+   "label": "Variance threshold"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_remittance",
+   "fieldtype": "Check",
+   "label": "Remittance summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_bank_file",
+   "fieldtype": "Check",
+   "label": "Bank file"
+  },
+  {
+   "fieldname": "exceptions_section",
+   "fieldtype": "Section Break",
+   "label": "Exceptions"
+  },
+  {
+   "default": "0.6667",
+   "description": "0.6667 is two thirds, the Kenya Employment Act limit",
+   "fieldname": "max_deduction_share",
+   "fieldtype": "Float",
+   "label": "Maximum deductions as share of gross",
+   "precision": "4"
+  },
+  {
+   "fieldname": "required_fields",
+   "fieldtype": "Table",
+   "label": "Required employee fields",
+   "options": "Payroll Workbook Required Field"
+  },
+  {
+   "fieldname": "emails_section",
+   "fieldtype": "Section Break",
+   "label": "Payslip emails"
+  },
+  {
+   "fieldname": "draft_email_template",
+   "fieldtype": "Link",
+   "label": "Draft email template",
+   "options": "Email Template"
+  },
+  {
+   "fieldname": "final_email_template",
+   "fieldtype": "Link",
+   "label": "Final email template",
+   "options": "Email Template"
+  },
+  {
+   "fieldname": "print_format",
+   "fieldtype": "Link",
+   "label": "Payslip print format",
+   "options": "Print Format"
+  },
+  {
+   "fieldname": "column_break_email",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "{national_id}",
+   "description": "Used when Payroll Settings does not encrypt slips. Employee fields in braces; dates print as DDMMYYYY",
+   "fieldname": "password_policy",
+   "fieldtype": "Data",
+   "label": "Password policy"
+  },
+  {
+   "default": "{date_of_birth}",
+   "fieldname": "password_fallback",
+   "fieldtype": "Data",
+   "label": "Password fallback"
+  },
+  {
+   "default": "your National ID number",
+   "fieldname": "password_rule_text",
+   "fieldtype": "Data",
+   "label": "Password rule shown in the email"
+  },
+  {
+   "default": "48",
+   "fieldname": "review_window_hours",
+   "fieldtype": "Int",
+   "label": "Review window (hours)"
+  },
+  {
+   "fieldname": "reply_to",
+   "fieldtype": "Data",
+   "label": "Reply-To address",
+   "options": "Email"
+  },
+  {
+   "fieldname": "tables_section",
+   "fieldtype": "Section Break",
+   "label": "Statutory tables"
+  },
+  {
+   "fieldname": "load_kenya_defaults",
+   "fieldtype": "Button",
+   "label": "Load Kenya defaults"
+  },
+  {
+   "fieldname": "employer_contributions",
+   "fieldtype": "Table",
+   "label": "Employer contributions",
+   "options": "Payroll Workbook Employer Contribution"
+  },
+  {
+   "fieldname": "remittance_map",
+   "fieldtype": "Table",
+   "label": "Remittance map",
+   "options": "Payroll Workbook Remittance Map"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Payroll Workbook",
+ "name": "Payroll Workbook Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company",
+ "track_changes": 1
+}

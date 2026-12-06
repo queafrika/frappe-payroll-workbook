@@ -1,0 +1,10 @@
+{
+	"name": "payroll_workbook",
+	"private": true,
+	"license": "GPL-3.0-only",
+	"scripts": {
+		"postinstall": "cd frontend && yarn install --frozen-lockfile",
+		"dev": "cd frontend && yarn dev",
+		"build": "cd frontend && yarn build"
+	}
+}
