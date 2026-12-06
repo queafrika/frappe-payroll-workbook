@@ -71,3 +71,30 @@ class TestPermissions(PayrollTestCase):
 		frappe.set_user(user)
 		wb = get_workbook(pe.name)
 		self.assertEqual({r.employee for r in wb["rows"] if r.in_run}, {self.e(i) for i in range(1, 6)})
+
+	def test_stock_hr_manager_can_edit_and_is_told_what_is_missing(self):
+		from payroll_workbook.api.workbook import plan_changes
+
+		pe = self.make_run()
+		frappe.set_user(make_user("pw.hrm@example.com", ["HR Manager"]))
+		wb = get_workbook(pe.name)
+		self.assertTrue(wb["permissions"]["can_edit"], wb["permissions"]["missing"])
+		self.assertNotIn("amend", {m["right"] for m in wb["permissions"]["missing"]})
+
+		base = {"id": "1", "kind": "base", "employee": self.e(10), "value": 123456}
+		self.assertEqual(plan_changes(pe.name, [base])["errors"], [])
+
+		remove = {
+			"id": "2",
+			"kind": "additional",
+			"employee": self.e(2),
+			"component": "PW Commission",
+			"value": 0,
+			"mode": "remove",
+			"target": self.emp[2]["commission"],
+		}
+		errors = plan_changes(pe.name, [remove])["errors"]
+		if frappe.has_permission("Additional Salary", "cancel"):
+			self.assertEqual(errors, [])
+		else:
+			self.assertTrue(any("Additional Salary cancel" in e["message"] for e in errors), errors)

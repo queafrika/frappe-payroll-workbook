@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import cint, cstr, flt, getdate, nowdate
 
 from payroll_workbook.api import lock
-from payroll_workbook.api.permissions import missing_rights
+from payroll_workbook.api.permissions import lifecycle_permissions, missing_rights
 from payroll_workbook.engine import planner
 from payroll_workbook.engine.cache import build_cache
 from payroll_workbook.engine.checks import run_checks
@@ -207,7 +207,7 @@ def base_payload(run, settings, rows, previous, missing, holder):
 	return {
 		"header": header(run, rows),
 		"settings": public_settings(settings),
-		"permissions": {"missing": missing, "can_edit": not missing},
+		"permissions": {"missing": missing, "can_edit": not missing, "steps": lifecycle_permissions()},
 		"lock": holder
 		and {
 			"mine": holder["user"] == frappe.session.user,

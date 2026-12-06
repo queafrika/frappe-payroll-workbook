@@ -5,15 +5,17 @@ from frappe import _
 from frappe.utils import add_to_date, cint, now_datetime
 
 from payroll_workbook.api import lock
-from payroll_workbook.api.permissions import require_edit
+from payroll_workbook.api.permissions import require_edit, require_lifecycle
 from payroll_workbook.api.workbook import acknowledgements, build, load_run
 from payroll_workbook.engine.checks import blocking, run_checks
 from payroll_workbook.engine.run import get_stage
 
 
-def get_pe(payroll_entry):
+def get_pe(payroll_entry, step=None):
 	pe = frappe.get_doc("Payroll Entry", payroll_entry)
 	require_edit(pe)
+	if step:
+		require_lifecycle(step)
 	lock.require(payroll_entry)
 	return pe
 
@@ -21,7 +23,7 @@ def get_pe(payroll_entry):
 @frappe.whitelist(methods=["POST"])
 def create_slips(payroll_entry: str) -> dict:
 	"""Submitting the Payroll Entry makes HRMS create the draft slips; above 30 it queues them."""
-	pe = get_pe(payroll_entry)
+	pe = get_pe(payroll_entry, "create_slips")
 	if pe.docstatus != 0:
 		frappe.throw(_("Salary slips were already created for this run."))
 	if not pe.employees:
@@ -33,7 +35,7 @@ def create_slips(payroll_entry: str) -> dict:
 
 @frappe.whitelist(methods=["POST"])
 def submit_slips(payroll_entry: str) -> dict:
-	pe = get_pe(payroll_entry)
+	pe = get_pe(payroll_entry, "submit_slips")
 	if get_stage(pe) != "slips_created":
 		frappe.throw(_("There are no draft slips to submit."))
 	run, settings = load_run(payroll_entry)
@@ -52,7 +54,7 @@ def submit_slips(payroll_entry: str) -> dict:
 
 @frappe.whitelist(methods=["POST"])
 def make_bank_entry(payroll_entry: str) -> dict:
-	pe = get_pe(payroll_entry)
+	pe = get_pe(payroll_entry, "make_bank_entry")
 	if get_stage(pe) != "slips_submitted":
 		frappe.throw(_("Submit the salary slips before making the bank entry."))
 	je = pe.make_bank_entry()
@@ -116,7 +118,8 @@ def cancel_run(payroll_entry: str) -> dict:
 def amend_run(payroll_entry: str) -> str:
 	"""Creates the amended draft Payroll Entry and gets its employees again."""
 	old = frappe.get_doc("Payroll Entry", payroll_entry)
-	old.check_permission("amend")
+	old.check_permission("read")
+	require_lifecycle("amend_run")
 	if old.docstatus != 2:
 		frappe.throw(_("Cancel this payroll before amending it."))
 	existing = frappe.db.get_value(

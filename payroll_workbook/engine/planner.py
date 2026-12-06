@@ -78,7 +78,26 @@ def plan(run, changes):
 					name=slip.name,
 					label=_("Rebuild draft salary slip"),
 				)
+	check_rights(p)
 	return p
+
+
+def check_rights(p):
+	from payroll_workbook.api.permissions import missing_for_action
+
+	for a in p.actions:
+		missing = missing_for_action(a.type)
+		if missing:
+			what = f"{a.doctype} {a.name}" if a.get("name") else a.get("doctype") or ""
+			p.errors.append(
+				{
+					"change": a.change,
+					"employee": a.employee,
+					"message": _("{0} needs {1}, which you do not have.").format(
+						what.strip(), ", ".join(missing)
+					),
+				}
+			)
 
 
 def service_start(run, employee):

@@ -48,7 +48,7 @@
 			</div>
 			<div v-if="header.stage === 'cancelled'" class="flex items-center gap-3 bg-surface-red-1 px-4 py-2 text-sm text-ink-red-8">
 				This payroll is cancelled.
-				<Button size="sm" label="Amend into a new run" @click="amendRun" />
+				<Button v-if="payload.permissions.steps?.amend_run !== false" size="sm" label="Amend into a new run" @click="amendRun" />
 			</div>
 			<div v-if="header.stage === 'creating' || slipProgress" class="bg-surface-blue-1 px-4 py-2 text-sm text-ink-blue-6">
 				{{ slipProgress ? slipProgress.text : "HRMS is creating the salary slips..." }}
@@ -677,17 +677,19 @@ const stageActions = computed(() => {
 	const s = header.value?.stage;
 	const out = [];
 	if (!canEdit.value || lockHeldByOther.value) return out;
-	if (s === "draft" && rowList.value.length) out.push({ label: "Create slips", primary: true, run: createSlips });
+	const may = (step) => payload.value?.permissions.steps?.[step] !== false;
+	if (s === "draft" && rowList.value.length && may("create_slips")) out.push({ label: "Create slips", primary: true, run: createSlips });
 	if (s === "slips_created") {
-		out.push({ label: "Send draft payslips", run: () => (emailMode.value = "draft") });
-		out.push({ label: "Submit slips", primary: true, run: submitSlips });
+		if (may("send_payslips")) out.push({ label: "Send draft payslips", run: () => (emailMode.value = "draft") });
+		if (may("submit_slips")) out.push({ label: "Submit slips", primary: true, run: submitSlips });
 	}
-	if (s === "slips_submitted") out.push({ label: "Make bank entry", primary: true, run: makeBankEntry });
-	if (s === "slips_submitted" || s === "paid") {
+	if (s === "slips_submitted" && may("make_bank_entry")) out.push({ label: "Make bank entry", primary: true, run: makeBankEntry });
+	if ((s === "slips_submitted" || s === "paid") && may("send_payslips")) {
 		out.push({ label: "Send final payslips", run: () => (emailMode.value = "final") });
+	}
+	if (["slips_created", "slips_submitted", "paid"].includes(s) && may("cancel_run")) {
 		out.push({ label: "Cancel payroll", danger: true, run: cancelRun });
 	}
-	if (s === "slips_created") out.push({ label: "Cancel payroll", danger: true, run: cancelRun });
 	return out;
 });
 

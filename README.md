@@ -37,7 +37,13 @@ bench build --app payroll_workbook
 
 Open `/payroll-workbook` on your site, or use Open Workbook on any Payroll Entry. The list view has a New Payroll (Workbook) button.
 
-Access follows standard Frappe roles; the app adds none. To open a run you need read access to Payroll Entry. To edit you need write access to Payroll Entry, Salary Structure Assignment and Additional Salary. Anyone without these sees the workbook read-only, with the missing rights listed. Only one person edits a run at a time; others see it read-only until the editor leaves or they take over.
+Access follows standard Frappe roles; the app adds none. To open a run you need read access to Payroll Entry. To edit you need write access to Payroll Entry, plus read access to the salary doctypes; without these the workbook is read-only and lists what is missing.
+
+Each change then needs the rights for what it does, and Review and apply says which ones are missing before anything is saved. Creating a Salary Structure Assignment or Additional Salary needs create and submit. Changing or removing an existing one needs cancel as well, because it is cancelled and a new one created. Run steps (create slips, submit slips, bank entry, cancel) are shown only to users with the matching rights.
+
+With the stock HRMS roles, HR Manager can do everything except change or remove an existing Additional Salary, which needs Additional Salary cancel. Grant it in Role Permissions Manager if your payroll officers should do that.
+
+Only one person edits a run at a time; others see it read-only until the editor leaves or they take over.
 
 ### Settings
 
